@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#
+# Build the site and render the print CV (cv.html) to PDF.
+#
+# Usage:
+#   bin/build-cv-pdf [output.pdf]
+#
+# Default output: _site/assets/juan-vasquez-cv.pdf
+# Pass assets/juan-vasquez-cv.pdf to refresh the committed fallback.
+
+set -euo pipefail
+
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+
+out="${1:-_site/assets/juan-vasquez-cv.pdf}"
+
+chrome="${CHROME_BIN:-}"
+if [[ -z "$chrome" ]]; then
+  for candidate in google-chrome-stable google-chrome chromium chromium-browser; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      chrome="$(command -v "$candidate")"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$chrome" ]]; then
+  echo "error: Chrome or Chromium not found. Set CHROME_BIN or run inside 'nix develop'." >&2
+  exit 1
+fi
+
+bundle exec jekyll clean
+bundle exec jekyll build
+
+mkdir -p "$(dirname "$out")"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+"$chrome" \
+  --headless=new \
+  --disable-gpu \
+  --disable-dev-shm-usage \
+  --hide-scrollbars \
+  --no-sandbox \
+  --no-pdf-header-footer \
+  --user-data-dir="$tmp/chrome" \
+  --print-to-pdf="$tmp/cv.pdf" \
+  "file://$root/_site/cv/index.html"
+
+mv "$tmp/cv.pdf" "$out"
+echo "Wrote $out"

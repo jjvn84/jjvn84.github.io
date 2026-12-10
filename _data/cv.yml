@@ -28,16 +28,36 @@ panel:
     value: Caracas, Venezuela · UTC−4
 
 projects:
+  - title: AWS infrastructure as code (OpenTofu)
+    tag: Infrastructure migration
+    description: >-
+      Moved a live, multi-region AWS account into infrastructure as code with
+      OpenTofu, importing its existing EC2, Lightsail, S3, security group and
+      IAM Identity Center resources. It uses the same HCL, providers and
+      workflow as Terraform. The configuration is split into per-region root
+      modules with remote state in S3, plus a one-time bootstrap root for the
+      state bucket. Import blocks and generated configuration were reviewed by
+      hand, and stateful resources carry prevent_destroy.
+    stack: [Terraform, OpenTofu, AWS, HCL, S3, IAM Identity Center]
+    cv: true
+    cv_summary: >-
+      Imported a live, multi-region AWS account into OpenTofu with per-region
+      state and a bootstrap root.
+
   - title: Installation report review
-    tag: Internal tool
+    tag: Client tool
     featured: true
     description: >-
-      A review console for field installation reports. It polls Airtable for
-      new tasks, pulls technician data from XOi Vision, and shows reviewers the
-      QA questions and supporting evidence in one screen. Junior and senior
-      reviewer roles, live updates over WebSocket, and results written back to
-      Airtable.
+      A review console for a client's field installation reports. It polls
+      Airtable for new tasks, pulls technician data from XOi Vision, and shows
+      reviewers the QA questions and supporting evidence in one screen. Junior
+      and senior reviewer roles, live updates over WebSocket, and results
+      written back to Airtable.
     stack: [Python, Flask, Bootstrap, Airtable, WebSocket]
+    cv: true
+    cv_summary: >-
+      Client review console that combines installation reports, QA evidence and
+      reviewer decisions in one screen.
 
   - title: Field reports to PostgreSQL
     tag: Data pipeline
@@ -47,6 +67,10 @@ projects:
       It creates tables and adds columns on the fly, skips records already
       loaded, and runs daily from a Docker container with cron.
     stack: [Python, XML, PostgreSQL, Docker, cron]
+    cv: true
+    cv_summary: >-
+      Scheduled Python ETL that flattens nested XML field reports into
+      PostgreSQL.
 
   - title: Rooftop asset detection
     tag: Computer vision
@@ -54,22 +78,27 @@ projects:
       A custom model that scans aerial imagery for items of interest on
       rooftops, giving a client a new pipeline of sales prospects.
     stack: [Python, PyTorch, AWS EC2, Docker]
+    cv: true
+    cv_summary: >-
+      Custom PyTorch model that detects assets of interest in aerial rooftop
+      imagery.
 
-  - title: Zapier integrations
-    tag: Automation
+  - title: football-model
+    tag: Published library
     description: >-
-      Connected corporate email, Spiro, HubSpot, Dropbox and JotForm into
-      automated workflows, with error handling and rollback of changes made by
-      unauthorized users.
-    stack: [Zapier, HubSpot, Dropbox, JotForm]
-
-  - title: Zoho Analytics dashboards
-    tag: Analytics
-    description: >-
-      Dashboards and reports built on SQL queries that restructure raw client
-      data into the metrics decision-makers need: bar charts, pivot tables,
-      maps and Sankey diagrams.
-    stack: [Zoho Analytics, SQL]
+      A Rust library for modelling football tournaments: teams, matches,
+      groups, tables and configurable ranking criteria. It covers
+      direct-comparison and head-to-head rules, a parser for custom ranking
+      strategies, qualification slots with assured/possible and exact scenario
+      searches, and knockout bracket resolution including two-legged ties.
+      Published on crates.io with API docs on docs.rs.
+    stack: [Rust, Cargo, GitHub Actions]
+    link: https://crates.io/crates/football-model
+    link_label: View on crates.io
+    cv: true
+    cv_summary: >-
+      Published Rust library for football tournament tables, ranking rules,
+      qualification scenarios and knockout brackets.
 
   - title: Shopping List
     tag: Side project
@@ -94,7 +123,7 @@ skill_groups:
     items: [Python, Rust, SQL, PyTorch, Flask, FastAPI, Dioxus, Actix-Web]
 
   - title: Cloud & infrastructure
-    items: [AWS EC2, Lightsail, Lambda, S3, IAM, Docker, Linux, GitHub Actions, CodeDeploy, Terraform (basics)]
+    items: [AWS EC2, Lightsail, Lambda, S3, IAM, IAM Identity Center, Terraform, OpenTofu, Docker, Linux, GitHub Actions, CodeDeploy]
 
   - title: Data & machine learning
     items: [Machine Learning, Deep Learning, Computer Vision, Signal Processing, ETL, Data Pipelines, Zoho Analytics]
@@ -123,10 +152,12 @@ experience:
     location: Caracas, Venezuela (Remote)
     dates: Mar 2021 — Feb 2024
     open: true
+    cv_limit: 7
     summary: What I built
     bullets:
       - Led multiple projects and proof of concepts (POCs) focused on leveraging technology to address client challenges through system integration and web application development.
       - Deployed scalable solutions primarily on AWS (EC2, Lightsail, Lambda) and occasionally on Azure Virtual Machines, securing architecture through robust IAM policies and stringent S3 bucket owner enforcement.
+      - Migrated a production AWS account to OpenTofu, the Terraform-compatible fork, importing existing compute, networking, storage and access resources into code with per-region remote state.
       - Developed a custom computer vision model to analyze aerial images, identifying items of interest on rooftops to assist clients in generating sales prospects.
       - Built several tools to convert data from JSON, XML, or plain text formats into various file structures or directly into databases.
       - Designed and implemented a web app for reviewing and approving installation reports, integrating data from the client's XOi account and sending results to Airtable.
@@ -140,6 +171,7 @@ experience:
     company: VENPERCA Proyectos y Servicios
     location: Caracas, Venezuela
     dates: Jul 2019 — Sep 2020
+    cv_limit: 2
     summary: What I did
     bullets:
       - Calculated head losses from wells to the main water line, selecting and installing appropriate well pumps to optimize water flow and efficiency.
@@ -150,6 +182,7 @@ experience:
     company: Albatros Ingeniería
     location: Caracas, Venezuela
     dates: Sep 2008 — Jul 2019
+    cv_limit: 4
     summary: What I did
     bullets:
       - Designed and implemented a comprehensive maintenance plan for IT equipment, including internal network infrastructure, user configuration, and access permissions.
@@ -166,6 +199,7 @@ experience:
     company: Empresas Y&V
     location: Caracas, Venezuela
     dates: Apr 2006 — Sep 2008
+    cv_limit: 4
     summary: What I did
     bullets:
       - Prepared data sheets, technical specifications, and calculation reports for pressure vessels in compliance with ASME Code, Section 8, Division 1, and atmospheric storage tanks according to API 650 standards.

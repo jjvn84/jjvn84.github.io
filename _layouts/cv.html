@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ page.title | escape }}</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 15mm 16mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        font-size: 10.2pt;
+      }
+
+      body {
+        margin: 0;
+        color: #1a1a1a;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        line-height: 1.3;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .cv {
+        max-width: 180mm;
+        margin: 0 auto;
+      }
+
+      header {
+        border-bottom: 2px solid #1a1a1a;
+        padding-bottom: 5mm;
+        margin-bottom: 4mm;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .role {
+        margin: 2mm 0 0;
+        font-size: 10.5pt;
+        font-weight: 600;
+        color: #444;
+      }
+
+      .contact {
+        margin: 2mm 0 0;
+        font-size: 8.8pt;
+        color: #444;
+      }
+
+      .contact span + span::before {
+        content: " · ";
+        color: #999;
+      }
+
+      h2 {
+        margin: 5mm 0 1.8mm;
+        padding-bottom: 1mm;
+        border-bottom: 1px solid #ccc;
+        font-size: 9.5pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        break-after: avoid;
+      }
+
+      p {
+        margin: 0 0 2mm;
+      }
+
+      ul {
+        margin: 0 0 2mm;
+        padding-left: 4.5mm;
+      }
+
+      li {
+        margin: 0 0 0.8mm;
+        break-inside: avoid;
+      }
+
+      .job {
+        margin-bottom: 4mm;
+      }
+
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        break-after: avoid;
+      }
+
+      .job-head div:last-child {
+        white-space: nowrap;
+      }
+
+      .job-meta {
+        margin-bottom: 1.5mm;
+        color: #555;
+        font-size: 9pt;
+      }
+
+      .skill-row {
+        margin: 0 0 1.2mm;
+      }
+
+      .project {
+        margin: 0 0 1.5mm;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8mm;
+        break-inside: avoid;
+      }
+
+      .two-col h2 {
+        margin-top: 0;
+      }
+
+      .langs {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      @media print {
+        .cv {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cv">{{ content }}</main>
+  </body>
+</html>

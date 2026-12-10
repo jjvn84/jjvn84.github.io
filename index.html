@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Juan Vásquez — Backend Software Developer
-description: Backend software developer skilled in machine learning, cloud infrastructure (AWS), data pipelines, and Python APIs, with strong client-facing experience.
+description: Backend software developer skilled in machine learning, cloud infrastructure (AWS, Terraform/OpenTofu), data pipelines, and Python APIs, with strong client-facing experience.
 ---
 
 {% assign cv = site.data.cv %}
@@ -65,8 +65,8 @@ description: Backend software developer skilled in machine learning, cloud infra
         <h2 class="section__title">Things I&rsquo;ve built</h2>
       </div>
       <p class="section__note">
-        Client systems, internal tools and a couple of side projects. The full
-        detail, with dates and responsibilities, lives in the CV.
+        Client systems, a published library and a couple of side projects. The
+        full detail, with dates and responsibilities, lives in the CV.
       </p>
     </div>
 
@@ -83,7 +83,7 @@ description: Backend software developer skilled in machine learning, cloud infra
           </div>
           {% if project.link %}
             <a class="project__link" href="{{ project.link }}">
-              View source <span aria-hidden="true">&rarr;</span>
+              {{ project.link_label | default: "View source" }} <span aria-hidden="true">&rarr;</span>
             </a>
           {% endif %}
         </article>

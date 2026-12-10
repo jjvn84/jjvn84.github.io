@@ -22,7 +22,8 @@ title: Juan Vásquez
 email: jjvn84@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   Backend software developer skilled in machine learning, cloud infrastructure
-  (AWS), data pipelines, and Python APIs, with strong client-facing experience.
+  (AWS, Terraform/OpenTofu), data pipelines, and Python APIs, with strong
+  client-facing experience.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: https://jjvn84.github.io # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: JuanJVasquez
@@ -32,6 +33,19 @@ github_username: jjvn84
 # theme: minima
 plugins:
   - jekyll-feed
+
+exclude:
+  - .bundle
+  - .direnv
+  - .github
+  - Gemfile
+  - Gemfile.lock
+  - bin
+  - flake.lock
+  - flake.nix
+  - node_modules
+  - README.md
+  - vendor
 
 # Exclude from processing.
 # The following items will not be processed, by default.

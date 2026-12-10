@@ -1,5 +1,5 @@
 {
-  description = "Entorno Jupyter con uv y automatización de librerías mediante nix-ld";
+  description = "Jekyll site development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -14,10 +14,19 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
+          ruby
           bundler
-          # jekyll
+          chromium
+          # Build dependencies for native gem extensions.
+          gcc
+          gnumake
+          pkg-config
+          libyaml
+          libxml2
+          libxslt
+          openssl
+          zlib
         ];
-
       };
     };
 }

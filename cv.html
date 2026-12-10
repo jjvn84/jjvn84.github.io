@@ -1,0 +1,78 @@
+---
+layout: cv
+title: Juan Vásquez — CV
+permalink: /cv/
+---
+{% assign cv = site.data.cv %}
+{% assign cv_projects = cv.projects | where_exp: "project", "project.cv" %}
+<header>
+  <h1>{{ cv.name | escape }}</h1>
+  <p class="role">{{ cv.role | escape }}</p>
+  <p class="contact">
+    <span>{{ cv.location | escape }}</span>
+    <span><a href="mailto:{{ cv.email }}">{{ cv.email | escape }}</a></span>
+    <span><a href="{{ cv.github }}">{{ cv.github | remove: "https://" | escape }}</a></span>
+    <span><a href="{{ cv.linkedin }}">{{ cv.linkedin | remove: "https://" | remove: "www." | escape }}</a></span>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>{{ cv.hero.lead | escape }} {{ cv.hero.sub | escape }}</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  {% for group in cv.skill_groups %}
+    <p class="skill-row"><strong>{{ group.title | escape }}:</strong> {{ group.items | join: ", " | escape }}</p>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Selected projects</h2>
+  {% for project in cv_projects %}
+    <p class="project"><strong>{{ project.title | escape }}</strong> — {{ project.cv_summary | escape }}</p>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Open source</h2>
+  <p><strong>{{ cv.open_source.title | escape }}</strong> — {{ cv.open_source.description | escape }}</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  {% for job in cv.experience %}
+    <article class="job">
+      <div class="job-head">
+        <div><strong>{{ job.role | escape }}</strong> — {{ job.company | escape }}</div>
+        <div>{{ job.dates | escape }}</div>
+      </div>
+      <div class="job-meta">{{ job.location | escape }}</div>
+      <ul>
+        {% assign cv_limit = job.cv_limit | default: job.bullets.size %}
+        {% for bullet in job.bullets limit: cv_limit %}<li>{{ bullet | escape }}</li>{% endfor %}
+      </ul>
+    </article>
+  {% endfor %}
+</section>
+
+<div class="two-col">
+  <section>
+    <h2>Education</h2>
+    <p>
+      <strong>{{ cv.education.school | escape }}</strong><br>
+      {{ cv.education.degree | escape }}<br>
+      {{ cv.education.dates | escape }}
+    </p>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <ul class="langs">
+      {% for language in cv.languages %}
+        <li><strong>{{ language.name | escape }}</strong> — {{ language.level | escape }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
